@@ -63,34 +63,6 @@ Most existing assistive solutions are fragmented, focusing on a single disabilit
 - **Complaint & Support Workflow:** Users can submit concerns and track admin replies directly within the platform.
 - **Counselling & Community Events:** Verified counselling team members publish and manage accessibility-focused events.
 
-## System Architecture
-
-### Logical Flow (DFD Level 0 & Modular Layers)
-
-```text
-   [Admin]                  [User]               [Counselling Team]
-      │                        │                         │
-      ▼                        ▼                         ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    OMNISENSE Platform                       │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │  Web / Client Interface (HTML, CSS, JS, Bootstrap)    │  │
-│  └──────────────────────────┬────────────────────────────┘  │
-│                             ▼                               │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │  Python / Django Backend (views, auth, JSON APIs)     │  │
-│  │   ├── Admin & Verification Logic                      │  │
-│  │   ├── User, Complaint & Event Endpoints               │  │
-│  │   └── AI / CV / Speech Pipeline                       │  │
-│  │        (TensorFlow, OpenCV, MediaPipe, Speech APIs)   │  │
-│  └──────────────────────────┬────────────────────────────┘  │
-│                             ▼                               │
-│  ┌───────────────────────────────────────────────────────┐  │
-│  │  MySQL Database (Login, User, Counselling,            │  │
-│  │                  Complaint, Event)                    │  │
-│  └───────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────┘
-
 ## Database Design
 
 Designed using **MySQL Workbench** with normalization up to **3NF** to minimize redundancy, maintain data integrity, and support role-based workflows across five tables:
